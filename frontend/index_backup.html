@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudPulse | Cloud Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>☁ CloudPulse</h2>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav active" href="#">▦ Dashboard</a>
+        <a class="nav" href="#files">▤ My Files</a>
+        <a class="nav" href="#monitor">◉ Cloud Monitor</a>
+        <a class="nav" href="#analytics">▥ Historical Analytics</a>
+        <a class="nav" href="#activity">◷ Activity Logs</a>
+        <div class="sidebar-bottom">CloudPulse v1.0<br><span>Cloud Storage Platform</span></div>
+        <button id="logoutBtn" class="nav" type="button">↪ Logout</button>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CLOUD WORKSPACE</p>
+                <h1>Dashboard Overview</h1>
+                <p class="subtitle">Monitor your files and system resources.</p>
+            </div>
+            <div class="status"><span></span> Local Monitoring</div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR CLOUD, AT A GLANCE</p>
+                <h2>Welcome to CloudPulse.</h2>
+                <p>Your workspace for file management and intelligent resource monitoring.</p>
+            </div>
+            <div class="cloud-icon">☁</div>
+        </section>
+
+        <section class="stats">
+            <article class="card">
+                <p>Total Files</p>
+                <h2 id="totalFiles">0</h2>
+                <span>Files in your workspace</span>
+            </article>
+            <article class="card">
+                <p>Storage Used</p>
+                <h2 id="storageUsed">0 KB</h2>
+                <span>Stored files on this server</span>
+            </article>
+            <article class="card">
+                <p>Cloud Health</p>
+                <h2 class="healthy">Checking...</h2>
+                <span>Backend health endpoint</span>
+            </article>
+            <article class="card">
+                <p>Monitoring</p>
+                <h2 id="monitorStatus">Connecting...</h2>
+                <span id="monitorUpdated">Waiting for metrics</span>
+            </article>
+        </section>
+
+        <section class="panel monitoring-panel" id="monitor">
+            <div class="panel-heading">
+                <div>
+                    <h3>System Resource Monitoring</h3>
+                    <p>Live metrics from your local computer</p>
+                </div>
+                <button id="refreshMonitor" class="secondary-btn" type="button">
+                    Refresh Metrics
+                </button>
+            </div>
+
+            <div class="stats monitoring-stats">
+                <article class="card metric-card">
+                    <p>CPU Usage</p>
+                    <h2 id="cpuValue">--%</h2>
+                    <div class="usage-track">
+                        <div id="cpuBar" class="usage-fill" role="progressbar"
+                             aria-label="CPU usage" aria-valuemin="0"
+                             aria-valuemax="100" aria-valuenow="0"></div>
+                    </div>
+                    <span>Processor utilization</span>
+                </article>
+
+                <article class="card metric-card">
+                    <p>Memory Usage (RAM)</p>
+                    <h2 id="memoryValue">--%</h2>
+                    <div class="usage-track">
+                        <div id="memoryBar" class="usage-fill" role="progressbar"
+                             aria-label="Memory usage" aria-valuemin="0"
+                             aria-valuemax="100" aria-valuenow="0"></div>
+                    </div>
+                    <span id="memoryDetails">Waiting for memory data</span>
+                </article>
+
+                <article class="card metric-card">
+                    <p>Disk Usage</p>
+                    <h2 id="diskValue">--%</h2>
+                    <div class="usage-track">
+                        <div id="diskBar" class="usage-fill" role="progressbar"
+                             aria-label="Disk usage" aria-valuemin="0"
+                             aria-valuemax="100" aria-valuenow="0"></div>
+                    </div>
+                    <span id="diskDetails">Waiting for disk data</span>
+                </article>
+            </div>
+
+            <div class="network-grid">
+                <article class="card">
+                    <p>Network Data Sent</p>
+                    <h2 id="networkSent">-- MB</h2>
+                    <span>Total sent since system startup</span>
+                </article>
+                <article class="card">
+                    <p>Network Data Received</p>
+                    <h2 id="networkReceived">-- MB</h2>
+                    <span>Total received since system startup</span>
+                </article>
+            </div>
+
+            <p id="monitorWarning" class="monitor-warning" role="status">
+                Connecting to the monitoring service...
+            </p>
+        </section>
+
+        <!-- Historical analytics -->
+        <section class="panel" id="analytics">
+            <div class="panel-heading">
+                <div>
+                    <h3>Historical Analytics</h3>
+                    <p>Explore previously recorded system metrics</p>
+                </div>
+                <button id="refreshHistory" class="secondary-btn" type="button">
+                    Refresh History
+                </button>
+            </div>
+
+            <div class="history-controls">
+                <label for="historyRange">Time range:</label>
+                <select id="historyRange">
+                    <option value="20">Last 20 readings</option>
+                    <option value="50" selected>Last 50 readings</option>
+                    <option value="100">Last 100 readings</option>
+                    <option value="200">Last 200 readings</option>
+                </select>
+                <span id="historyStatus" role="status">Loading history...</span>
+            </div>
+
+            <article class="card chart-card">
+                <h4>CPU Utilization</h4>
+                <p>Processor usage across recorded samples</p>
+                <div class="chart-container">
+                    <canvas id="cpuHistoryChart"
+                            role="img"
+                            aria-label="Historical CPU utilization chart"></canvas>
+                </div>
+            </article>
+
+            <article class="card chart-card">
+                <h4>Memory and Disk Usage</h4>
+                <p>Resource utilization percentages over time</p>
+                <div class="chart-container">
+                    <canvas id="memoryDiskHistoryChart"
+                            role="img"
+                            aria-label="Historical memory and disk usage chart"></canvas>
+                </div>
+            </article>
+
+            <article class="card chart-card">
+                <h4>Network Traffic</h4>
+                <p>Total network data sent and received, in MB</p>
+                <div class="chart-container">
+                    <canvas id="networkHistoryChart"
+                            role="img"
+                            aria-label="Historical network traffic chart"></canvas>
+                </div>
+            </article>
+
+            <p class="notice">
+                Historical readings currently represent the local computer,
+                not AWS cloud resources.
+            </p>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel" id="files">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Files</h3>
+                        <p>Your workspace files</p>
+                    </div>
+                    <label class="upload-btn" for="fileInput">+ Upload File</label>
+                    <input id="fileInput" type="file" multiple hidden>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>FILE NAME</th>
+                                <th>SIZE</th>
+                                <th>TYPE</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fileList">
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    No files yet. Upload a file to get started.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="notice">
+                    Files are stored by the local CloudPulse backend.
+                    AWS integration has not been configured yet.
+                </p>
+            </article>
+
+            <article class="panel" id="healthPanel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Cloud Health</h3>
+                        <p>Local backend connection</p>
+                    </div>
+                </div>
+
+                <div class="health-box">
+                    <div class="health-indicator" id="healthIndicator">●</div>
+                    <div>
+                        <strong id="healthTitle">Checking service...</strong>
+                        <p id="healthMessage">Connecting to the CloudPulse API</p>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <span>API Service</span>
+                    <strong id="apiStatus">Checking</strong>
+                </div>
+                <div class="service-row">
+                    <span>Environment</span>
+                    <strong>Local</strong>
+                </div>
+                <button id="refreshHealth" class="secondary-btn" type="button">
+                    Refresh Health
+                </button>
+            </article>
+        </section>
+
+        <section class="panel activity-panel" id="activity">
+            <div class="panel-heading">
+                <div>
+                    <h3>Recent Activity</h3>
+                    <p>Actions in this dashboard session</p>
+                </div>
+            </div>
+            <ul id="activityList">
+                <li>CloudPulse dashboard initialized.</li>
+            </ul>
+        </section>
+
+        <footer>CloudPulse © 2026 · Cloud Storage & Monitoring Platform</footer>
+    </main>
+
+    <!-- Chart.js powers the historical graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

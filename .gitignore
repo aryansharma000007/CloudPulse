@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Node.js
+**/node_modules/
+**/dist/
+
+# Local database and uploaded user files
+backend/cloudpulse.db
+backend/uploads/
+
+# Logs
+*.log
